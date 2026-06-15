@@ -4,3 +4,6 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# Netlify (legacy, no longer used)
+.netlify/
