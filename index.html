@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>World Cup 2026 Sweepstakes</title>
+<style>
+  :root{
+    --bg:#070a14; --bg2:#0c1322; --card:#101a30; --card2:#152038;
+    --line:#283758; --txt:#eef2ff; --mut:#9fb0d4; --dim:#6b7aa0;
+    --gold:#ffd23f; --gold2:#e0a92e; --silver:#cfd6e6; --bronze:#cd8b54;
+    --strong:#ff2d9b; --mid:#18e0ff; --weak:#b6ff3a;
+    --accent:#ff2d9b; --cyan:#18e0ff; --lime:#b6ff3a;
+    --green:#3ddc84; --red:#ff4d6d;
+    --shadow:0 10px 40px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(900px 520px at 85% -8%,rgba(255,45,155,.20) 0%,transparent 60%),
+               radial-gradient(820px 480px at 2% 4%,rgba(24,224,255,.16) 0%,transparent 56%),
+               radial-gradient(760px 520px at 50% 112%,rgba(182,255,58,.10) 0%,transparent 60%),
+               var(--bg);
+    background-attachment:fixed;
+    color:var(--txt);min-height:100vh;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--mid)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px 80px}
+
+  /* Header */
+  header{padding:30px 0 10px;text-align:center;position:relative;overflow:hidden}
+  header .crest{display:block;margin:0 auto 4px;width:112px;height:112px;object-fit:contain;
+    position:relative;z-index:1;filter:drop-shadow(0 0 20px rgba(24,224,255,.35))}
+  header::before{content:"";position:absolute;top:-60%;left:-45%;width:55%;height:220%;
+    background:linear-gradient(90deg,transparent,rgba(24,224,255,.13),rgba(255,45,155,.10),transparent);
+    transform:skewX(-16deg);filter:blur(8px);animation:sweep 7s ease-in-out infinite;pointer-events:none}
+  .kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--cyan);font-weight:800;
+    text-shadow:0 0 14px rgba(24,224,255,.55);position:relative}
+  h1{font-size:clamp(28px,5vw,46px);margin:8px 0 2px;line-height:1.02;font-weight:900;position:relative;
+     background:linear-gradient(92deg,#ff2d9b,#18e0ff,#b6ff3a,#18e0ff,#ff2d9b);background-size:300% 100%;
+     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+     animation:hue 9s linear infinite;filter:drop-shadow(0 2px 20px rgba(255,45,155,.28))}
+  .sub{color:var(--mut);font-size:15px;margin-top:6px;position:relative}
+  .ball{font-size:30px;vertical-align:-4px;margin:0 6px;-webkit-text-fill-color:initial}
+  @keyframes hue{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+  @keyframes sweep{0%{left:-50%}45%{left:130%}100%{left:130%}}
+  @keyframes neonpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,45,155,.0)}50%{box-shadow:0 0 22px 2px rgba(255,45,155,.45)}}
+
+  /* Tabs */
+  nav.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:26px 0 8px;
+    background:var(--card);padding:6px;border-radius:16px;border:1px solid var(--line);
+    box-shadow:var(--shadow);position:sticky;top:10px;z-index:50;backdrop-filter:blur(8px)}
+  nav.tabs button{
+    appearance:none;border:0;background:transparent;color:var(--mut);font-weight:700;
+    padding:11px 18px;border-radius:11px;cursor:pointer;font-size:14px;transition:.15s;white-space:nowrap}
+  nav.tabs button:hover{color:var(--txt)}
+  nav.tabs button.active{background:linear-gradient(135deg,#ff2d9b,#18e0ff);color:#06121f;font-weight:800;box-shadow:0 0 20px rgba(255,45,155,.45),0 6px 16px rgba(24,224,255,.28)}
+
+  section.page{display:none;animation:fade .35s ease}
+  section.page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+    border-radius:18px;padding:22px;box-shadow:var(--shadow);margin:16px 0}
+  h2{font-size:21px;margin:2px 0 4px;font-weight:800}
+  h3{font-size:15px;margin:18px 0 10px;color:var(--mut);text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+  p.lead{color:var(--mut);line-height:1.55;margin:6px 0 0}
+
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em}
+  .pill.strong{background:rgba(255,45,155,.16);color:var(--strong);border:1px solid rgba(255,45,155,.45);box-shadow:0 0 12px rgba(255,45,155,.28)}
+  .pill.mid{background:rgba(24,224,255,.14);color:var(--mid);border:1px solid rgba(24,224,255,.45);box-shadow:0 0 12px rgba(24,224,255,.25)}
+  .pill.weak{background:rgba(182,255,58,.14);color:var(--weak);border:1px solid rgba(182,255,58,.45);box-shadow:0 0 12px rgba(182,255,58,.22)}
+  .pill.unused{background:rgba(148,163,196,.12);color:var(--mut);border:1px solid var(--line)}
+
+  /* Pots grid */
+  .pots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.pots{grid-template-columns:1fr}}
+  .pot{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .pot h4{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:8px}
+  .pot .cnt{color:var(--dim);font-size:12px;margin-bottom:8px}
+  .team{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;font-size:14px}
+  .team:hover{background:rgba(255,255,255,.03)}
+  .team .fl{font-size:18px;width:22px;text-align:center}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .dot.strong{background:var(--strong);box-shadow:0 0 8px var(--strong)} .dot.mid{background:var(--mid);box-shadow:0 0 8px var(--mid)} .dot.weak{background:var(--weak);box-shadow:0 0 8px var(--weak)}
+
+  /* Buttons */
+  .btn{appearance:none;border:0;cursor:pointer;font-weight:800;border-radius:12px;padding:13px 22px;font-size:15px;transition:.15s}
+  .btn.primary{background:linear-gradient(135deg,#ff2d9b,#18e0ff);color:#06121f;box-shadow:0 0 26px rgba(255,45,155,.45),0 8px 22px rgba(24,224,255,.22)}
+  .btn.primary:hover{transform:translateY(-1px);box-shadow:0 0 34px rgba(255,45,155,.6),0 8px 22px rgba(24,224,255,.3)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--mut)}
+  .btn.ghost:hover{color:var(--txt);border-color:var(--accent)}
+  .btn.ghost.locked-on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 14px rgba(255,210,63,.25)}
+  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+
+  /* Draw stage */
+  .stage{min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+  .spotlight{width:100%;max-width:520px}
+  .spot-name{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:6px}
+  .spot-person{font-size:34px;font-weight:800;margin-bottom:20px}
+  .slot{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;margin:10px 0;
+    display:flex;align-items:center;gap:14px;justify-content:center;min-height:74px;transition:.3s;opacity:.35}
+  .slot.show{opacity:1}
+  .slot.flip{animation:flip .5s ease}
+  @keyframes flip{0%{transform:rotateX(90deg);opacity:0}100%{transform:rotateX(0);opacity:1}}
+  .slot .tier-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;width:64px;text-align:left}
+  .slot .fl{font-size:34px}
+  .slot .tn{font-size:24px;font-weight:800}
+  .slot.rolling .tn{color:var(--dim)}
+  .slot.strong{border-color:rgba(255,93,115,.45);box-shadow:0 0 30px rgba(255,93,115,.12)}
+  .slot.mid{border-color:rgba(93,214,255,.4)}
+  .slot.weak{border-color:rgba(126,240,168,.4)}
+
+  /* Results grid (draw) */
+  .resgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(max-width:680px){.resgrid{grid-template-columns:1fr}}
+  .pcard{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .pcard .ph{font-weight:800;font-size:16px;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+  .pcard .ph .me{font-size:10px;background:var(--accent);color:#fff;padding:2px 7px;border-radius:6px;letter-spacing:.05em}
+  .trow{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:14px}
+  .trow .fl{font-size:17px;width:22px;text-align:center}
+  .trow .tt{flex:1}
+
+  /* Leaderboard */
+  .lb{display:flex;flex-direction:column;gap:10px}
+  .lrow{display:flex;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--line);
+    border-radius:14px;padding:13px 16px;position:relative;overflow:hidden}
+  .lrow .rank{font-size:22px;font-weight:800;width:30px;text-align:center;color:var(--dim)}
+  .lrow.p1{border-color:var(--gold);background:linear-gradient(100deg,rgba(255,210,63,.14),var(--bg2) 55%);box-shadow:0 0 22px rgba(255,210,63,.18)}
+  .lrow.p2{border-color:rgba(207,214,230,.5)} .lrow.p3{border-color:rgba(205,139,84,.5)}
+  .lrow.p1 .rank{color:var(--gold)} .lrow.p2 .rank{color:var(--silver)} .lrow.p3 .rank{color:var(--bronze)}
+  .lrow .who{flex:1;min-width:0}
+  .lrow .who .nm{font-weight:800;font-size:17px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .lrow .teams{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 9px;border-radius:8px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .chip.out{opacity:.4;text-decoration:line-through}
+  .chip .fl{font-size:14px}
+  .chip .st{font-size:10px;color:var(--gold);font-weight:800;margin-left:2px}
+  .lrow .prize{text-align:right;font-weight:800}
+  .lrow .prize .amt{font-size:20px}
+  .lrow .prize .amt.gold{color:var(--gold);text-shadow:0 0 14px rgba(255,210,63,.5)} .lrow .prize .amt.silver{color:var(--silver)} .lrow .prize .amt.bronze{color:var(--bronze)}
+  .lrow .prize .dpt{font-size:11px;color:var(--dim);font-weight:700}
+
+  /* Bonus grid */
+  .bonus{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:680px){.bonus{grid-template-columns:1fr}}
+  .bcard{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+  .bcard .bic{font-size:24px}
+  .bcard .bt{font-weight:800;font-size:15px;margin:6px 0 2px}
+  .bcard .bd{font-size:12px;color:var(--dim);line-height:1.4;margin-bottom:12px}
+  .bcard .lead{display:flex;align-items:center;gap:10px;padding-top:11px;border-top:1px solid var(--line)}
+  .bcard .lead .fl{font-size:26px}
+  .bcard .lead .info{flex:1;min-width:0}
+  .bcard .lead .tn{font-weight:800;font-size:15px}
+  .bcard .lead .meta{font-size:12px;color:var(--mut)}
+  .bcard .lead .val{font-weight:800;font-size:18px;color:var(--gold);text-align:right}
+  .bcard .owner{font-size:12px;margin-top:8px;color:var(--mut)}
+  .bcard .owner b{color:var(--green)}
+  .pending{color:var(--dim);font-style:italic;font-size:13px;padding-top:11px;border-top:1px solid var(--line)}
+
+  .stat{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:0 14px}
+  .stat .n{font-size:26px;font-weight:900;background:linear-gradient(135deg,#18e0ff,#ff2d9b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .stat .l{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+  .statbar{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:10px 0 2px}
+
+  .note{background:rgba(124,92,255,.08);border:1px solid rgba(124,92,255,.25);border-radius:12px;padding:13px 15px;font-size:13px;color:var(--mut);line-height:1.5}
+  .updated{text-align:center;color:var(--dim);font-size:12px;margin-top:10px}
+  .lb-note{background:rgba(246,201,69,.08);border:1px solid rgba(246,201,69,.25);border-radius:12px;padding:11px 14px;font-size:13px;color:var(--mut);line-height:1.5}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;margin-top:8px}
+  .tablehint{display:none;font-size:11px;color:var(--dim);margin-top:6px}
+  @media(max-width:680px){.tablehint{display:block}}
+  table.std{width:100%;border-collapse:collapse;font-size:13px}
+  table.std th,table.std td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  table.std th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+  table.std td.c,table.std th.c{text-align:center}
+  /* only the wide team-status table scrolls horizontally; other .std tables wrap to fit */
+  .tablewrap table.std{min-width:520px}
+  .tablewrap table.std th,.tablewrap table.std td{white-space:nowrap}
+  .alive{color:var(--green)} .dead{color:var(--red);opacity:.7}
+  footer{text-align:center;color:var(--dim);font-size:12px;padding:30px 0 0;line-height:1.6}
+  .confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:999;pointer-events:none;border-radius:2px}
+
+  /* Countdown */
+  .cd{text-align:center;padding:14px}
+  .cd-label{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);font-weight:800;margin-bottom:20px}
+  .cd-ring{width:200px;height:200px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    border:3px solid rgba(24,224,255,.45);animation:cdring 1s ease-out}
+  .cd-ring.danger{border-color:rgba(255,45,155,.6);animation:cdringD 1s ease-out}
+  .cd-ring.go{border:3px solid rgba(182,255,58,.7);width:auto;height:auto;padding:26px 40px;border-radius:18px;animation:cdpop .9s ease}
+  .cd-num{font-size:120px;font-weight:900;line-height:1;animation:cdpop 1s ease;
+    background:linear-gradient(180deg,#18e0ff,#ff2d9b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .cd-num.danger{background:linear-gradient(180deg,var(--gold),var(--red));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .cd-num.go{font-size:54px;background:linear-gradient(92deg,var(--gold),var(--green));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .cd-sub{font-size:15px;color:var(--gold);font-weight:800;margin-top:18px;min-height:20px;letter-spacing:.05em}
+  @keyframes cdpop{0%{transform:scale(.2);opacity:0}45%{transform:scale(1.18);opacity:1}72%{transform:scale(.94)}100%{transform:scale(1)}}
+  @keyframes cdring{0%{transform:scale(.82);box-shadow:0 0 0 0 rgba(24,224,255,.5)}100%{transform:scale(1);box-shadow:0 0 0 26px rgba(24,224,255,0)}}
+  @keyframes cdringD{0%{transform:scale(.82);box-shadow:0 0 0 0 rgba(255,93,115,.6)}100%{transform:scale(1.06);box-shadow:0 0 0 32px rgba(255,93,115,0)}}
+
+  /* Team modal */
+  .team{cursor:pointer}
+  .chip.clk{cursor:pointer}
+  .chip.clk:hover{border-color:var(--accent)}
+  .modal-bg{position:fixed;inset:0;background:rgba(5,8,16,.78);backdrop-filter:blur(6px);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto}
+  .modal-bg.show{display:flex}
+  .modal{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:20px;max-width:520px;width:100%;box-shadow:var(--shadow);overflow:hidden;animation:fade .3s ease;margin:auto}
+  .modal-hd{position:relative;height:190px;overflow:hidden;display:flex;align-items:flex-end;background:linear-gradient(135deg,#2a0f3a,#0d2540 70%)}
+  .modal-hd .hd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .modal-hd .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,26,.12),rgba(10,14,26,.92));z-index:1}
+  .modal-hd .bigflag{display:none}
+  .modal-hd.noimg .bigflag{display:block;position:absolute;inset:0;z-index:1;font-size:92px;text-align:center;line-height:190px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+  .modal-hd.noimg .fade{background:linear-gradient(180deg,transparent 50%,rgba(10,14,26,.85))}
+  .modal-hd .title{position:relative;z-index:2;padding:16px 20px;display:flex;align-items:center;gap:12px}
+  .modal-hd .title .fl{font-size:32px}
+  .modal-hd .title .nm{font-size:25px;font-weight:800;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  .modal-x{position:absolute;top:12px;right:12px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .modal-x:hover{background:rgba(0,0,0,.8)}
+  .modal-body{padding:16px 20px 22px}
+  .modal-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .mi-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .mi{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .mi.full{grid-column:1/-1}
+  .mi .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);font-weight:700;margin-bottom:5px}
+  .mi .val{font-size:16px;font-weight:800}
+  .mi .val.sm{font-size:14px;line-height:1.35}
+  .trophy{margin-left:6px;letter-spacing:1px}
+  .pill.owned{background:rgba(124,92,255,.16);color:#b9a9ff;border:1px solid rgba(124,92,255,.35)}
+
+  /* Stadium guide */
+  .stadgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:760px){.stadgrid{grid-template-columns:1fr}}
+  .stad{background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .16s,box-shadow .16s,border-color .16s}
+  .stad:hover{transform:translateY(-3px);border-color:rgba(24,224,255,.45);box-shadow:0 10px 30px rgba(24,224,255,.16)}
+  .stad .pic{height:152px;position:relative;overflow:hidden;background:#0c1322}
+  .stad .pic .pic-img{width:100%;height:100%;object-fit:cover;display:block}
+  .stad .pic.noimg{display:flex;align-items:center;justify-content:center;font-size:42px}
+  .stad .si{padding:13px 15px}
+  .stad .sn{font-weight:800;font-size:16px;display:flex;align-items:center;gap:7px}
+  .stad .sloc{font-size:13px;color:var(--mut);margin:3px 0 10px}
+  .stad .smeta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+  .stad .smeta b{color:var(--txt)}
+  .stad .sgames{font-size:12px;color:var(--dim);margin-top:8px}
+  .stad .shi{margin-top:10px;font-size:12px;background:rgba(246,201,69,.1);border:1px solid rgba(246,201,69,.28);color:var(--gold);border-radius:8px;padding:6px 10px;font-weight:700}
+
+  /* Welcome intro overlay */
+  #welcome{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:#05060c;overflow:hidden}
+  #welcome.show{display:flex;animation:fade .4s ease}
+  #welcome .yt-bg{position:absolute;inset:0;overflow:hidden;z-index:0}
+  #welcome .yt-bg iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100vw,177.78vh);height:max(56.25vw,100vh);border:0;pointer-events:none}
+  #welcome .yt-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  #welcome .veil{position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 50% 38%,rgba(5,6,12,.42),rgba(5,6,12,.88) 90%)}
+  #welcome .wc-card{position:relative;z-index:2;max-width:620px;width:100%;padding:34px 24px;text-align:center}
+  #welcome .wc-crest{display:block;margin:0 auto 12px;width:122px;height:122px;object-fit:contain;filter:drop-shadow(0 0 24px rgba(24,224,255,.5))}
+  #welcome .wc-kick{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--cyan);font-weight:800;text-shadow:0 0 14px rgba(24,224,255,.6)}
+  #welcome .wc-title{font-size:clamp(30px,6vw,52px);font-weight:900;margin:10px 0 18px;line-height:1.04;
+    background:linear-gradient(92deg,#ff2d9b,#18e0ff,#b6ff3a,#18e0ff,#ff2d9b);background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:hue 9s linear infinite}
+  #welcome .wc-msg{font-size:clamp(16px,2.5vw,20px);line-height:1.62;color:#e9eeff;max-width:560px;margin:0 auto 24px;text-shadow:0 2px 18px rgba(0,0,0,.9)}
+  #welcome .wc-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  #welcome .wc-again{margin-top:22px;font-size:13px;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+  #welcome .wc-again input{accent-color:var(--accent);width:16px;height:16px;cursor:pointer}
+  #welcome .wc-cd-label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:14px;text-shadow:0 0 12px rgba(255,210,63,.4)}
+  #welcome .wc-cd{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .cdbox{background:rgba(8,12,22,.55);border:1px solid rgba(24,224,255,.35);border-radius:13px;min-width:78px;padding:13px 8px;box-shadow:0 0 18px rgba(24,224,255,.16)}
+  .cdbox .cdn{display:block;font-size:36px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;
+    background:linear-gradient(135deg,#18e0ff,#ff2d9b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .cdbox{cursor:pointer}
+  .cdbox .cdl{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:7px;font-weight:700}
+  /* surprise popup */
+  #prank{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.93);cursor:pointer;padding:16px}
+  #prank.show{display:flex;animation:fade .12s ease}
+  #prank img{max-width:96vw;max-height:92vh;border-radius:14px;box-shadow:0 0 70px rgba(0,0,0,.85);animation:prankpop .35s cubic-bezier(.2,1.5,.5,1)}
+  @keyframes prankpop{0%{transform:scale(.35) rotate(-5deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+  .replay-intro{background:none;border:0;color:var(--cyan);font-size:12px;font-weight:700;cursor:pointer;opacity:.85}
+  .replay-intro:hover{opacity:1;text-shadow:0 0 12px rgba(24,224,255,.6)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="crest" src="logo.png" alt="Cheeeeeers Booooooys F.C." />
+    <div class="kicker">USA · Canada · Mexico</div>
+    <h1>Cheeeeeers Boys World Cup 2026 Sweepstakes</h1>
+    <div class="sub">13 friends · 3 teams each · €260 pot · glory &amp; bragging rights</div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="overview" class="active">Overview</button>
+    <button data-tab="tracker">📊 Live Tracker</button>
+    <button data-tab="prizes">🏆 Prizes &amp; Rules</button>
+  </nav>
+
+  <!-- ===================== OVERVIEW (squads + info) ===================== -->
+  <section class="page active" id="overview">
+    <div class="card">
+      <h2>The squads</h2>
+      <p class="lead">The draw's done — here's who's backing whom. Every player has one <span class="pill strong">Strong</span>, one <span class="pill mid">Mid</span> and one <span class="pill weak">Weak</span> team.</p>
+      <div class="resgrid" id="results-grid"></div>
+      <h3 style="margin-top:22px">Not in the draw — the 9 weakest (no owner)</h3>
+      <div id="leftover" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    </div>
+
+    <div class="card">
+      <h2>How it works</h2>
+      <p class="lead">All 48 World Cup teams were ranked by FIFA position. The <b>top 39</b> were split into three tiers — <span class="pill strong">Strong</span> <span class="pill mid">Mid</span> <span class="pill weak">Weak</span> — 13 teams each, and every player drew <b>one from each tier</b>. The <b>9 weakest qualifiers</b> sat out. Furthest tournament run wins the pot — see <b>Prizes &amp; Rules</b>.</p>
+      <div class="statbar">
+        <div class="stat"><span class="n">13</span><span class="l">Players</span></div>
+        <div class="stat"><span class="n">48</span><span class="l">Teams</span></div>
+        <div class="stat"><span class="n">3</span><span class="l">Teams each</span></div>
+        <div class="stat"><span class="n">€260</span><span class="l">Total pot</span></div>
+        <div class="stat"><span class="n">8</span><span class="l">Prizes</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🏟️ Stadium guide</h2>
+      <p class="lead">104 matches across <b>16 venues</b> in the USA, Canada &amp; Mexico — from the Azteca opener to the MetLife final.</p>
+      <div class="stadgrid" id="stadguide" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- ===================== TRACKER ===================== -->
+  <section class="page" id="tracker">
+    <div class="card" id="trk-nodraw" style="display:none">
+      <h2>📊 Part B — Live Tracker</h2>
+      <p class="lead">The tracker lights up once the draw has been run. Head to <b>The Draw</b> tab first.</p>
+    </div>
+
+    <div id="trk-live" style="display:none">
+      <div class="card">
+        <h2>🏆 Leaderboard <span style="font-size:13px;color:var(--mut);font-weight:600">— deepest run wins</span></h2>
+        <p class="lead">Players are ranked by how far their <b>best</b> team goes. Ties are broken by the 2nd-best team, then the 3rd.</p>
+        <div id="lb-banner" style="margin-top:14px"></div>
+        <div class="lb" id="leaderboard" style="margin-top:12px"></div>
+      </div>
+
+      <div class="card">
+        <h2>🎯 Bonus prizes <span style="font-size:13px;color:var(--mut);font-weight:600">— €10 each</span></h2>
+        <div class="bonus" id="bonus" style="margin-top:14px"></div>
+      </div>
+
+      <div class="card">
+        <h3>Every team — current status</h3>
+        <div class="tablewrap"><table class="std" id="teamtable"></table></div>
+        <div class="tablehint">← swipe the table sideways to see all columns →</div>
+      </div>
+      <div class="updated" id="trk-updated"></div>
+    </div>
+  </section>
+
+  <!-- ===================== PRIZES ===================== -->
+  <section class="page" id="prizes">
+    <div class="card">
+      <h2>🏆 The €260 pot</h2>
+      <table class="std">
+        <tr><th>Prize</th><th>How you win it</th><th class="c">€</th></tr>
+        <tr><td>🥇 1st place</td><td>Deepest tournament run across your 3 teams</td><td class="c"><b>120</b></td></tr>
+        <tr><td>🥈 2nd place</td><td>Second-deepest run</td><td class="c"><b>60</b></td></tr>
+        <tr><td>🥉 3rd place</td><td>Third-deepest run</td><td class="c"><b>30</b></td></tr>
+        <tr><td>🛡️ Worst defense</td><td>Own the team that concedes the most goals</td><td class="c"><b>10</b></td></tr>
+        <tr><td>🟨 Most bookings</td><td>Own the team with the highest card score (yellow = 1, red = 3)</td><td class="c"><b>10</b></td></tr>
+        <tr><td>🟥 Quickest red card</td><td>Own the team that gets the earliest red card of the tournament</td><td class="c"><b>10</b></td></tr>
+        <tr><td>⚡ Quickest goal</td><td>Own the team that scores the earliest goal of the tournament</td><td class="c"><b>10</b></td></tr>
+        <tr><td>📺 First VAR-disallowed goal</td><td>Own the team whose goal is the first chalked off by VAR</td><td class="c"><b>10</b></td></tr>
+        <tr><td colspan="2" style="text-align:right"><b>Total</b></td><td class="c"><b>260</b></td></tr>
+      </table>
+      <div class="note" style="margin-top:16px">If a bonus-winning team happens to be one of the 9 undrawn teams, that €10 has no owner — settle it however the group prefers (re-draw, roll into 1st place, or pints fund).</div>
+    </div>
+    <div class="card">
+      <h2>Deepest-run scoring</h2>
+      <p class="lead">Each team is worth points by the furthest stage it reaches. Your score is your <b>best</b> team; the rest break ties.</p>
+      <table class="std">
+        <tr><th>Stage reached</th><th class="c">Depth</th></tr>
+        <tr><td>Eliminated in group stage</td><td class="c">1</td></tr>
+        <tr><td>Round of 32</td><td class="c">2</td></tr>
+        <tr><td>Round of 16</td><td class="c">3</td></tr>
+        <tr><td>Quarter-final</td><td class="c">4</td></tr>
+        <tr><td>Semi-final</td><td class="c">5</td></tr>
+        <tr><td>Final (runner-up)</td><td class="c">6</td></tr>
+        <tr><td>🏆 Champions</td><td class="c">7</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <button class="replay-intro" id="replayIntro">▶ Replay welcome intro</button><br/><br/>
+    A friendly World Cup 2026 sweepstakes — not affiliated with FIFA or any broadcaster. Made for a group of mates. ⚽<br/>
+    World Cup 2026 · 11 June – 19 July 2026
+  </footer>
+</div>
+
+
+<div id="welcome">
+  <div class="yt-bg" id="ytbg"></div>
+  <div class="veil"></div>
+  <div class="wc-card">
+    <img class="wc-crest" src="logo.png" alt="Cheeeeeers Booooooys F.C." />
+    <div class="wc-kick">⚽ World Cup 2026 · Sweepstakes</div>
+    <div class="wc-title">Welcome, Cheeeeeers Boys</div>
+    <div class="wc-msg" id="wc-msg"></div>
+    <div class="wc-actions">
+      <div id="wc-countdown-wrap" style="display:none">
+        <div class="wc-cd-label" id="wc-cd-label">⏳ Draw goes live · Saturday 6 June · 9pm GMT</div>
+        <div class="wc-cd" id="wc-countdown"></div>
+      </div>
+      <button class="btn primary" id="wc-enter">Enter the sweepstakes →</button>
+    </div>
+    <label class="wc-again" id="wc-again-wrap"><input type="checkbox" id="wc-again"> Don't show this again</label>
+  </div>
+</div>
+
+<div id="prank"><img src="prank.jpg" alt="" /></div>
+
+<script>
+/* =================================================================
+   STATIC DATA  (edited on each refresh, then redeployed)
+   ================================================================= */
+const PARTICIPANTS = ["Cian","Jake","Liamo","Collier","Mark","Colo","Doors","Chris","Crowley","Vic","Brew","Maso","Matt"];
+const ME = "Cian";
+
+/* ==== WELCOME INTRO (editable) ====
+   text: the narrated/displayed message — replace with your own.
+   videoId: YouTube hype reel used as the muted background (swap freely).
+   audioUrl: leave null for browser narration; set to an MP3 URL/data-URI for premium voice. */
+const WELCOME = {
+  enabled: true,
+  drawTime: null,           // null = no time lock / countdown (site open; set an ISO time to re-enable the gate)
+  drawLabel: "Saturday 6 June · 9pm GMT",
+  videoId: "68Ov7NZNzfc",   // YouTube hype reel used as the muted background
+  videoUrl: null,           // set an mp4 URL to use that instead of YouTube (takes priority)
+  fallbackVideoUrl: "welcome.mp4", // bundled same-origin clip — plays even when CSP blocks third-party video
+  teaserText: "The Cheeeeeers Boys' World Cup 2026 Sweepstakes is almost here. Thirteen of us, three teams each, €260 on the line — and the draw goes live this Saturday at 9pm GMT. Teams pulled weak, then mid, then strong, tracked live all tournament with five bonus prizes up for grabs. Not long now…",
+  text: "Welcome to the Cheeeeeers Boys' World Cup 2026 Sweepstakes! Thirteen of us, three teams each, €260 on the line. Teams get pulled weak, then mid, then strong — then tracked live all tournament, with five bonus prizes up for grabs. Back your teams, and may the best man win."
+};
+/* ================================== */
+
+// Tiers built from the current (June 2026) FIFA ranking, qualified teams only.
+// Top 39 are drawn (13 per tier); the 9 weakest are never drawn (UNUSED).
+const TEAMS = {
+  strong: [ // FIFA #1–13 among qualifiers
+    ["France","🇫🇷"],["Spain","🇪🇸"],["Argentina","🇦🇷"],["England","🏴󠁧󠁢󠁥󠁮󠁧󠁿"],
+    ["Portugal","🇵🇹"],["Brazil","🇧🇷"],["Netherlands","🇳🇱"],["Morocco","🇲🇦"],
+    ["Belgium","🇧🇪"],["Germany","🇩🇪"],["Croatia","🇭🇷"],["Colombia","🇨🇴"],["Senegal","🇸🇳"]
+  ],
+  mid: [ // FIFA #14–26 among qualifiers
+    ["Mexico","🇲🇽"],["United States","🇺🇸"],["Uruguay","🇺🇾"],["Japan","🇯🇵"],
+    ["Switzerland","🇨🇭"],["Iran","🇮🇷"],["Türkiye","🇹🇷"],["Ecuador","🇪🇨"],
+    ["Austria","🇦🇹"],["South Korea","🇰🇷"],["Australia","🇦🇺"],["Algeria","🇩🇿"],["Egypt","🇪🇬"]
+  ],
+  weak: [ // FIFA #27–39 among qualifiers
+    ["Canada","🇨🇦"],["Norway","🇳🇴"],["Panama","🇵🇦"],["Ivory Coast","🇨🇮"],
+    ["Sweden","🇸🇪"],["Paraguay","🇵🇾"],["Czechia","🇨🇿"],["Scotland","🏴󠁧󠁢󠁳󠁣󠁴󠁿"],
+    ["Tunisia","🇹🇳"],["DR Congo","🇨🇩"],["Uzbekistan","🇺🇿"],["Qatar","🇶🇦"],["Iraq","🇮🇶"]
+  ]
+};
+// The 9 weakest qualifiers (FIFA #40+) — in the World Cup, but never drawn.
+const UNUSED = [
+  ["South Africa","🇿🇦"],["Saudi Arabia","🇸🇦"],["Jordan","🇯🇴"],["Bosnia & Herz.","🇧🇦"],
+  ["Cape Verde","🇨🇻"],["Ghana","🇬🇭"],["Curaçao","🇨🇼"],["Haiti","🇭🇹"],["New Zealand","🇳🇿"]
+];
+
+// Team profiles for the info pop-up. photo = verified Wikimedia URL or null (→ flag banner fallback).
+const TEAM_INFO = {
+  "France":{app:16,best:"Winners ×2 (1998, 2018)",titles:2,star:"Kylian Mbappé",odds:"~16% (5/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/3/39/Ibrahima_Konat%C3%A9_WC2022.jpg"},
+  "Spain":{app:16,best:"Winners ×1 (2010)",titles:1,star:"Lamine Yamal",odds:"~18% (9/2)",photo:"https://upload.wikimedia.org/wikipedia/commons/a/a3/Celebrando_la_cuarta_Eurocopa_de_la_selecci%C3%B3n_espa%C3%B1ola._Madrid%2C_15_de_julio_de_2024.jpg"},
+  "Argentina":{app:18,best:"Winners ×3 (1978, 1986, 2022)",titles:3,star:"Lionel Messi",odds:"~14% (6/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/1/1f/ARG_Line-up_-_ARG_vs_MEX_for_2022_FIFA_WC.jpg"},
+  "England":{app:16,best:"Winners ×1 (1966)",titles:1,star:"Jude Bellingham",odds:"~12% (13/2)",photo:"https://upload.wikimedia.org/wikipedia/commons/7/72/Harry_Kane_2022_World_Cup_%28cropped%29.jpg"},
+  "Portugal":{app:8,best:"Third place (1966)",titles:0,star:"Cristiano Ronaldo",odds:"~7% (12/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/b/b9/2022_FIFA_World_Cup_Match_32%2C_Portugal_v_Uruguay_-_02.jpg"},
+  "Brazil":{app:22,best:"Winners ×5 (1958, 1962, 1970, 1994, 2002)",titles:5,star:"Vinícius Júnior",odds:"~11% (7/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/e/ec/Brazil_vs_Serbia_World_Cup_2022_match_Brazil_line-up.jpg"},
+  "Netherlands":{app:11,best:"Runners-up (1974, 1978, 2010)",titles:0,star:"Virgil van Dijk",odds:"~6% (16/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/3/3b/Penalty_Ned-Fin_20251012.jpg"},
+  "Morocco":{app:6,best:"Fourth place (2022)",titles:0,star:"Achraf Hakimi",odds:"~2% (50/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/5/52/HakimiAchraf.jpg"},
+  "Belgium":{app:14,best:"Third place (2018)",titles:0,star:"Kevin De Bruyne",odds:"~3% (30/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/1/11/Belgian_national_football_team_WC2022.jpg"},
+  "Germany":{app:20,best:"Winners ×4 (1954, 1974, 1990, 2014)",titles:4,star:"Jamal Musiala",odds:"~8% (12/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/7/7a/2022_FIFA_World_Cup_Germany_1%E2%80%932_Japan_-_Germany_lineup.jpg"},
+  "Croatia":{app:6,best:"Runners-up (2018)",titles:0,star:"Luka Modrić",odds:"~2% (50/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/a/a4/Josip_Juranovic_2022.jpg"},
+  "Colombia":{app:6,best:"Quarter-finals (2014)",titles:0,star:"Luis Díaz",odds:"~2% (50/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/3/36/Argentina_-_Colombia_2022_%2833%29_-_Juan_Cuadrado_%28cropped%29.jpg"},
+  "Senegal":{app:3,best:"Quarter-finals (2002)",titles:0,star:"Sadio Mané",odds:"~1.5% (66/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/8/8e/Equipe_de_Senegal_au_stade.jpg"},
+  "Mexico":{app:17,best:"Quarter-finals (1970, 1986)",titles:0,star:"Santiago Giménez",odds:"~1% (80/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/e/e1/Argentina_vs_mexico_mexico_lineup.jpg"},
+  "United States":{app:11,best:"Third place (1930)",titles:0,star:"Christian Pulisic",odds:"~2% (50/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/8/81/Tyler_Adams_WC2022.jpg"},
+  "Uruguay":{app:14,best:"Winners ×2 (1930, 1950)",titles:2,star:"Federico Valverde",odds:"~3% (33/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/4/4e/Darwin_N%C3%BA%C3%B1ez_WC2022.jpg"},
+  "Japan":{app:7,best:"Round of 16 (2002, 2010, 2018, 2022)",titles:0,star:"Takefusa Kubo",odds:"<1% (100/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/2/22/Takuma_Asano_-_JPN_vs_GER_-_FIFA_WC_2022.jpg"},
+  "Switzerland":{app:12,best:"Quarter-finals (1934, 1938, 1954)",titles:0,star:"Granit Xhaka",odds:"<1% (150/1)",photo:null},
+  "Iran":{app:6,best:"Group stage",titles:0,star:"Mehdi Taremi",odds:"<1% (300/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/8/84/Sardar_Azmoun_-_IRN_vs_USA_-_FIFA_WC_2022.jpg"},
+  "Türkiye":{app:2,best:"Third place (2002)",titles:0,star:"Arda Güler",odds:"<1% (150/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/0/0e/Csoboth_and_Calhanoglu_in_the_international_match_%28March_2025%29.jpg"},
+  "Ecuador":{app:4,best:"Round of 16 (2006)",titles:0,star:"Moisés Caicedo",odds:"<1% (125/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/5/5e/2022_FIFA_World_Cup_Qatar_0%E2%80%932_Ecuador_-_%281%29.jpg"},
+  "Austria":{app:7,best:"Third place (1954)",titles:0,star:"David Alaba",odds:"<1% (125/1)",photo:null},
+  "South Korea":{app:11,best:"Fourth place (2002)",titles:0,star:"Son Heung-min",odds:"<1% (200/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/3/39/2022_FIFA_World_Cup_Korea_Uruguay_02.jpg"},
+  "Australia":{app:6,best:"Round of 16 (2006, 2022)",titles:0,star:"Mathew Ryan",odds:"<1% (300/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/2/26/2022_FIFA_World_Cup_France_4%E2%80%931_Australia_-_%285%29.jpg"},
+  "Algeria":{app:4,best:"Round of 16 (2014)",titles:0,star:"Riyad Mahrez",odds:"<1% (250/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/7/72/Sa%C3%AFd_Benrahma_-_20240326.jpg"},
+  "Egypt":{app:3,best:"Group stage",titles:0,star:"Mohamed Salah",odds:"<1% (200/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/c/c4/Egypte_vs_Soudan_%281%29.jpg"},
+  "Canada":{app:2,best:"Group stage",titles:0,star:"Alphonso Davies",odds:"<2% (80/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/2/20/Canada_national_football_team_WC2022.jpg"},
+  "Norway":{app:3,best:"Round of 16 (1998)",titles:0,star:"Erling Haaland",odds:"~2% (40/1)",photo:null},
+  "Panama":{app:1,best:"Group stage",titles:0,star:"Adalberto Carrasquilla",odds:"<1% (500/1)",photo:null},
+  "Ivory Coast":{app:3,best:"Group stage",titles:0,star:"Sébastien Haller",odds:"<1% (150/1)",photo:null},
+  "Sweden":{app:12,best:"Runners-up (1958)",titles:0,star:"Alexander Isak",odds:"<2% (66/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/c/cd/National_football_team_of_Sweden_%2851100412109%29.jpg"},
+  "Paraguay":{app:8,best:"Quarter-finals (2010)",titles:0,star:"Miguel Almirón",odds:"<1% (200/1)",photo:null},
+  "Czechia":{app:9,best:"Runners-up (1934, 1962, as Czechoslovakia)",titles:0,star:"Patrik Schick",odds:"<1% (150/1)",photo:null},
+  "Scotland":{app:8,best:"Group stage",titles:0,star:"Scott McTominay",odds:"<1% (200/1)",photo:null},
+  "Tunisia":{app:6,best:"Group stage",titles:0,star:"Hannibal Mejbri",odds:"<1% (300/1)",photo:null},
+  "DR Congo":{app:1,best:"Group stage (1974, as Zaire)",titles:0,star:"Yoane Wissa",odds:"<1% (250/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/5/59/Bongonda_in_DR_Congo_national_football_team_2024.jpg"},
+  "Uzbekistan":{app:0,best:"Debut — first ever World Cup",titles:0,star:"Eldor Shomurodov",odds:"<1% (500/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/e/ee/Uzbekistan_national_football_team_prepares_for_FIFA_Series_tournament.jpg"},
+  "Qatar":{app:1,best:"Group stage",titles:0,star:"Akram Afif",odds:"<1% (750/1)",photo:null},
+  "Iraq":{app:1,best:"Group stage",titles:0,star:"Aymen Hussein",odds:"<1% (500/1)",photo:null},
+  "South Africa":{app:3,best:"Group stage",titles:0,star:"Percy Tau",odds:"<1% (300/1)",photo:null},
+  "Saudi Arabia":{app:6,best:"Round of 16 (1994)",titles:0,star:"Salem Al-Dawsari",odds:"<1% (400/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/5/55/Saudi_National_Team_at_the_World_Cup_%282022%29.jpg"},
+  "Jordan":{app:0,best:"Debut — first ever World Cup",titles:0,star:"Musa Al-Taamari",odds:"<1% (500/1)",photo:null},
+  "Bosnia & Herz.":{app:1,best:"Group stage",titles:0,star:"Edin Džeko",odds:"<1% (250/1)",photo:null},
+  "Cape Verde":{app:0,best:"Debut — first ever World Cup",titles:0,star:"Ryan Mendes",odds:"<1% (1000/1)",photo:null},
+  "Ghana":{app:4,best:"Quarter-finals (2010)",titles:0,star:"Mohammed Kudus",odds:"<1% (150/1)",photo:null},
+  "Curaçao":{app:0,best:"Debut — first ever World Cup",titles:0,star:"Leandro Bacuna",odds:"<1% (1500/1)",photo:null},
+  "Haiti":{app:1,best:"Group stage",titles:0,star:"Frantzdy Pierrot",odds:"<1% (1000/1)",photo:null},
+  "New Zealand":{app:2,best:"Group stage",titles:0,star:"Chris Wood",odds:"<1% (500/1)",photo:"https://upload.wikimedia.org/wikipedia/commons/5/51/All_Whites_versus_Socceroos%2C_%28New_Zealand_vs_Australia%29_2022.jpg"}
+};
+
+// "Best watched with" — a fun drink per team. Traditional non-alcoholic beverages for countries where alcohol isn't the cultural norm.
+const DRINKS = {
+  "France":"🍷 A glass of Bordeaux","Spain":"🍹 A jug of sangria","Argentina":"🥃 Fernet &amp; Coke","England":"🍺 A pint of bitter",
+  "Portugal":"🍷 A glass of Port","Brazil":"🍹 An ice-cold caipirinha","Netherlands":"🍺 An ice-cold Heineken","Morocco":"🍵 Moroccan mint tea",
+  "Belgium":"🍺 A Trappist ale","Germany":"🍺 A stein of weissbier","Croatia":"🥃 A shot of rakija","Colombia":"🥃 Aguardiente",
+  "Senegal":"🧃 Bissap (hibiscus juice)","Mexico":"🍹 A spicy michelada","United States":"🍺 A craft IPA","Uruguay":"🥂 Medio y medio",
+  "Japan":"🍶 Warm sake","Switzerland":"🥃 Kirsch (cherry schnapps)","Iran":"🥛 Doogh (minty yogurt drink)","Türkiye":"🥃 Rakı",
+  "Ecuador":"🥃 A warm canelazo","Austria":"🍷 Grüner Veltliner","South Korea":"🍶 Soju","Australia":"🍺 An ice-cold tinnie",
+  "Algeria":"☕ Qahwa (Arabic coffee)","Egypt":"🍵 Karkadé (hibiscus tea)","Canada":"🍹 A Bloody Caesar","Norway":"🥃 Aquavit",
+  "Panama":"🥃 Seco Herrerano","Ivory Coast":"🌴 Bandji (palm wine)","Sweden":"🥃 Absolut vodka","Paraguay":"🧉 Tereré (iced maté)",
+  "Czechia":"🍺 A crisp Pilsner Urquell","Scotland":"🥃 A wee dram of Scotch","Tunisia":"🍵 Mint tea with pine nuts","DR Congo":"🍺 A bottle of Primus",
+  "Uzbekistan":"🍵 Ko'k choy (green tea)","Qatar":"🍵 Karak chai","Iraq":"🍵 Istikan chai (sweet tea)","South Africa":"🍺 An ice-cold Castle Lager",
+  "Saudi Arabia":"☕ Gahwa (Arabic coffee) &amp; dates","Jordan":"🍵 Sage tea (shai maramiyyeh)","Bosnia & Herz.":"🥃 Rakija (šljivovica)","Cape Verde":"🥃 Grogue (sugarcane spirit)",
+  "Ghana":"🍺 A cold Star lager","Curaçao":"🍹 Blue Curaçao, naturally","Haiti":"🥃 Rhum Barbancourt","New Zealand":"🍷 Marlborough Sauvignon Blanc"
+};
+
+// 16 host venues. capacity rounded to tournament config; one verified Wikimedia photo each.
+const STADIUMS = [
+  {name:"MetLife Stadium",alt:"New York New Jersey Stadium",city:"East Rutherford, New Jersey",country:"USA",cap:82500,games:8,summary:"5 group · R32 · R16 · Final",hi:"Hosts the Final — 19 July 2026",photo:"https://upload.wikimedia.org/wikipedia/commons/0/04/Metlife_stadium_%28Aerial_view%29.jpg"},
+  {name:"AT&T Stadium",alt:"Dallas Stadium",city:"Arlington, Texas",country:"USA",cap:94000,games:9,summary:"5 group · 2×R32 · R16 · Semi-final",hi:"Most matches of any venue (9)",photo:"https://upload.wikimedia.org/wikipedia/commons/1/11/Arlington_June_2020_4_%28AT%26T_Stadium%29.jpg"},
+  {name:"Estadio Azteca",alt:"Mexico City Stadium",city:"Mexico City",country:"Mexico",cap:83000,games:5,summary:"3 group · R32 · R16",hi:"Hosts the opening match — 11 June 2026",photo:"https://upload.wikimedia.org/wikipedia/commons/0/07/Vista_a%C3%A9rea_del_Estadio_Azteca_-_2026_-_02.jpg"},
+  {name:"Mercedes-Benz Stadium",alt:"Atlanta Stadium",city:"Atlanta, Georgia",country:"USA",cap:75000,games:8,summary:"5 group · R32 · R16 · Semi-final",hi:"Hosts a semi-final",photo:"https://upload.wikimedia.org/wikipedia/commons/1/10/Mercedes_Benz_Stadium_time_lapse_capture_2017-08-13.jpg"},
+  {name:"SoFi Stadium",alt:"Los Angeles Stadium",city:"Inglewood, California",country:"USA",cap:70000,games:8,summary:"5 group · 2×R32 · Quarter-final",hi:"Hosts a quarter-final",photo:"https://upload.wikimedia.org/wikipedia/commons/b/b3/SoFi_Stadium_2023.jpg"},
+  {name:"Arrowhead Stadium",alt:"Kansas City Stadium",city:"Kansas City, Missouri",country:"USA",cap:73000,games:6,summary:"4 group · R32 · Quarter-final",hi:"Hosts a quarter-final",photo:"https://upload.wikimedia.org/wikipedia/commons/a/ac/Aerial_view_of_Arrowhead_Stadium_08-31-2013.jpg"},
+  {name:"Gillette Stadium",alt:"Boston Stadium",city:"Foxborough, Massachusetts",country:"USA",cap:65000,games:7,summary:"5 group · R32 · Quarter-final",hi:"Hosts a quarter-final",photo:"https://upload.wikimedia.org/wikipedia/commons/d/db/Gillette_Stadium_%28Top_View%29.jpg"},
+  {name:"Hard Rock Stadium",alt:"Miami Stadium",city:"Miami Gardens, Florida",country:"USA",cap:65000,games:7,summary:"4 group · R32 · QF · 3rd-place play-off",hi:"Hosts the third-place play-off",photo:"https://upload.wikimedia.org/wikipedia/commons/c/ce/Hard_Rock_Stadium_for_Super_Bowl_LIV_%2849606710103%29.jpg"},
+  {name:"NRG Stadium",alt:"Houston Stadium",city:"Houston, Texas",country:"USA",cap:72000,games:7,summary:"5 group · R32 · R16",hi:"",photo:"https://upload.wikimedia.org/wikipedia/commons/3/3e/Nrg_stadium.jpg"},
+  {name:"Levi's Stadium",alt:"San Francisco Bay Area Stadium",city:"Santa Clara, California",country:"USA",cap:71000,games:6,summary:"5 group · R32",hi:"",photo:"https://upload.wikimedia.org/wikipedia/commons/a/a6/Levi%27s_Stadium_in_February_2016_prior_to_Super_Bowl_50_%2824398261729%29.jpg"},
+  {name:"Lincoln Financial Field",alt:"Philadelphia Stadium",city:"Philadelphia, Pennsylvania",country:"USA",cap:69000,games:6,summary:"5 group · R16",hi:"",photo:"https://upload.wikimedia.org/wikipedia/commons/a/a1/Lincoln_Financial_Field_%28Aerial_view%29.jpg"},
+  {name:"Lumen Field",alt:"Seattle Stadium",city:"Seattle, Washington",country:"USA",cap:69000,games:6,summary:"4 group · R32 · R16",hi:"",photo:"https://upload.wikimedia.org/wikipedia/commons/9/98/2025_FIFA_Club_World_Cup_-_Seattle_Sounders_FC_vs._Atl%C3%A9tico_Madrid_-_05.jpg"},
+  {name:"BC Place",alt:"Vancouver Stadium",city:"Vancouver, British Columbia",country:"Canada",cap:54000,games:7,summary:"5 group · R32 · R16",hi:"Busiest Canadian venue (7 matches)",photo:"https://upload.wikimedia.org/wikipedia/commons/f/ff/BC_Place_2015_Women%27s_FIFA_World_Cup.jpg"},
+  {name:"BMO Field",alt:"Toronto Stadium",city:"Toronto, Ontario",country:"Canada",cap:45000,games:6,summary:"5 group · R32",hi:"Canada's opening match — 12 June 2026",photo:"https://upload.wikimedia.org/wikipedia/commons/9/91/Toronto_BMO_Field_in_2024.jpg"},
+  {name:"Estadio BBVA",alt:"Monterrey Stadium",city:"Guadalupe, Nuevo León",country:"Mexico",cap:53500,games:4,summary:"3 group · R32",hi:"",photo:"https://upload.wikimedia.org/wikipedia/commons/5/57/Mexico_Guadalupe_Monterrey_Estadio_BBVA_Bancomer_fifa_world_cup_2026_6.JPG"},
+  {name:"Estadio Akron",alt:"Guadalajara Stadium",city:"Zapopan, Jalisco",country:"Mexico",cap:48000,games:4,summary:"4 group (no knockouts)",hi:"Only venue with no knockout matches",photo:"https://upload.wikimedia.org/wikipedia/commons/1/10/Estadio_Akron_02-07-2022_cabecera_sur_lado_derecho_%283%29.jpg"}
+];
+
+/* ==== DRAW RESULT (official, locked) ====
+   Hard-coded from the live draw on 6 June 2026. Edit only by redeploy. */
+const DRAW = {
+  assign: {
+    "Cian":    {strong:"Portugal",    mid:"Australia",     weak:"Qatar"},
+    "Jake":    {strong:"Colombia",    mid:"South Korea",   weak:"Uzbekistan"},
+    "Liamo":   {strong:"England",     mid:"Ecuador",       weak:"Scotland"},
+    "Collier": {strong:"Argentina",   mid:"Türkiye",       weak:"Iraq"},
+    "Mark":    {strong:"Belgium",     mid:"Algeria",       weak:"Norway"},
+    "Colo":    {strong:"France",      mid:"Egypt",         weak:"Ivory Coast"},
+    "Doors":   {strong:"Morocco",     mid:"Uruguay",       weak:"Paraguay"},
+    "Chris":   {strong:"Senegal",     mid:"Austria",       weak:"DR Congo"},
+    "Crowley": {strong:"Spain",       mid:"Iran",          weak:"Canada"},
+    "Vic":     {strong:"Croatia",     mid:"Japan",         weak:"Sweden"},
+    "Brew":    {strong:"Brazil",      mid:"Switzerland",   weak:"Czechia"},
+    "Maso":    {strong:"Netherlands", mid:"United States", weak:"Panama"},
+    "Matt":    {strong:"Germany",     mid:"Mexico",        weak:"Tunisia"}
+  },
+  leftover: ["South Africa","Saudi Arabia","Jordan","Bosnia & Herz.","Cape Verde","Ghana","Curaçao","Haiti","New Zealand"]
+};
+
+/* ==== TOURNAMENT DATA START ==== (updated each match day)
+   results: team name -> { r: stage reached, alive: bool, gf, ga, yc, rc }
+   stages: group | r32 | r16 | qf | sf | final | champion
+   bonuses: manual events; null until they happen */
+const TOURNAMENT = {
+  lastUpdated: "Group stage · matchday 1 (as of 14 June 2026)",
+  results: {   // team name -> { r, alive, gf, ga, yc, rc }; teams not listed default to group/alive/0
+    // Group A
+    "Mexico":         {r:"group", alive:true, gf:2, ga:0, yc:0, rc:1},
+    "South Korea":    {r:"group", alive:true, gf:2, ga:1, yc:0, rc:0},
+    "Czechia":        {r:"group", alive:true, gf:1, ga:2, yc:0, rc:0},
+    "South Africa":   {r:"group", alive:true, gf:0, ga:2, yc:0, rc:2},
+    // Group B
+    "Switzerland":    {r:"group", alive:true, gf:1, ga:1, yc:0, rc:0},
+    "Canada":         {r:"group", alive:true, gf:1, ga:1, yc:0, rc:0},
+    "Qatar":          {r:"group", alive:true, gf:1, ga:1, yc:0, rc:0},
+    "Bosnia & Herz.": {r:"group", alive:true, gf:1, ga:1, yc:0, rc:0},
+    // Group C
+    "Scotland":       {r:"group", alive:true, gf:1, ga:0, yc:0, rc:0},
+    "Morocco":        {r:"group", alive:true, gf:1, ga:1, yc:0, rc:0},
+    "Brazil":         {r:"group", alive:true, gf:1, ga:1, yc:0, rc:0},
+    "Haiti":          {r:"group", alive:true, gf:0, ga:1, yc:0, rc:0},
+    // Group D
+    "United States":  {r:"group", alive:true, gf:4, ga:1, yc:0, rc:0},
+    "Australia":      {r:"group", alive:true, gf:2, ga:0, yc:0, rc:0},
+    "Türkiye":        {r:"group", alive:true, gf:0, ga:2, yc:0, rc:0},
+    "Paraguay":       {r:"group", alive:true, gf:1, ga:4, yc:0, rc:0},
+    // Group E
+    "Germany":        {r:"group", alive:true, gf:7, ga:1, yc:0, rc:0},
+    "Ivory Coast":    {r:"group", alive:true, gf:1, ga:0, yc:0, rc:0},
+    "Ecuador":        {r:"group", alive:true, gf:0, ga:1, yc:0, rc:0},
+    "Curaçao":        {r:"group", alive:true, gf:1, ga:7, yc:0, rc:0},
+    // Other groups played so far
+    "Netherlands":    {r:"group", alive:true, gf:2, ga:2, yc:0, rc:0},
+    "Japan":          {r:"group", alive:true, gf:2, ga:2, yc:0, rc:0},
+    "Sweden":         {r:"group", alive:true, gf:5, ga:1, yc:0, rc:0},
+    "Tunisia":        {r:"group", alive:true, gf:1, ga:5, yc:0, rc:0},
+    // Group H
+    "Spain":          {r:"group", alive:true, gf:0, ga:0, yc:0, rc:0},
+    "Cape Verde":     {r:"group", alive:true, gf:0, ga:0, yc:0, rc:0}
+  },
+  bonuses: {
+    quickestRed:  {team:"South Africa", player:"S. Sithole", minute:49, match:"Mexico 2–0 South Africa"},
+    quickestGoal: {team:"Germany", player:"F. Nmecha", minute:6, match:"Germany 7–1 Curaçao"},
+    firstVar:     null  // { team, player, minute, match }
+    // worstDefense & mostBookings are computed from results[].ga / yc / rc
+  }
+};
+/* ==== TOURNAMENT DATA END ==== */
+
+/* =================================================================
+   ENGINE
+   ================================================================= */
+const STAGES = ["group","r32","r16","qf","sf","final","champion"];
+const STAGE_LABEL = {group:"Group stage",r32:"Round of 32",r16:"Round of 16",qf:"Quarter-final",sf:"Semi-final",final:"Final",champion:"Champions"};
+const STAGE_SHORT = {group:"GRP",r32:"R32",r16:"R16",qf:"QF",sf:"SF",final:"FINAL",champion:"🏆"};
+const TIER_NAME = {strong:"Strong",mid:"Mid",weak:"Weak",unused:"Unused"};
+
+function flag(name){
+  for(const t of ["strong","mid","weak"]) for(const [n,f] of TEAMS[t]) if(n===name) return f;
+  for(const [n,f] of UNUSED) if(n===name) return f;
+  return "🏳️";
+}
+function tierOf(name){
+  for(const t of ["strong","mid","weak"]) for(const [n] of TEAMS[t]) if(n===name) return t;
+  return "unused";
+}
+// every team in the tournament (drawn tiers + the 9 unused)
+const ALL_TEAMS = ["strong","mid","weak"].flatMap(t=>TEAMS[t].map(x=>({n:x[0],tier:t})))
+                  .concat(UNUSED.map(x=>({n:x[0],tier:"unused"})));
+function teamState(name){
+  const r = TOURNAMENT.results[name];
+  if(!r) return {r:"group",alive:true,gf:0,ga:0,yc:0,rc:0};
+  return Object.assign({r:"group",alive:true,gf:0,ga:0,yc:0,rc:0}, r);
+}
+function depth(name){ return STAGES.indexOf(teamState(name).r)+1; }
+
+/* current draw in memory — the locked, hard-coded official result */
+let liveDraw = DRAW;
+const $=s=>document.querySelector(s);
+
+function renderResults(draw){
+  const grid=$("#results-grid"); grid.innerHTML="";
+  for(const p of PARTICIPANTS){
+    const a=draw.assign[p];
+    const card=document.createElement("div"); card.className="pcard";
+    card.innerHTML=`<div class="ph">${p}${p===ME?'<span class="me">YOU</span>':''}</div>`+
+      ["strong","mid","weak"].map(t=>`<div class="trow"><span class="fl">${flag(a[t])}</span><span class="tt">${a[t]}</span><span class="pill ${t}">${TIER_NAME[t]}</span></div>`).join("");
+    grid.appendChild(card);
+  }
+  const lo=$("#leftover"); lo.innerHTML="";
+  for(const n of (draw.leftover||UNUSED.map(x=>x[0]))){
+    const c=document.createElement("span"); c.className="chip";
+    c.innerHTML=`<span class="fl">${flag(n)}</span>${n}`;
+    lo.appendChild(c);
+  }
+}
+
+/* =================================================================
+   TRACKER
+   ================================================================= */
+function ownerOf(teamName){
+  if(!liveDraw) return null;
+  for(const p of PARTICIPANTS){
+    const a=liveDraw.assign[p];
+    if(a.strong===teamName||a.mid===teamName||a.weak===teamName) return p;
+  }
+  return null;
+}
+
+function scorePlayer(p){
+  const a=liveDraw.assign[p];
+  const ds=["strong","mid","weak"].map(t=>({tier:t,team:a[t],d:depth(a[t])}));
+  const sorted=ds.map(x=>x.d).sort((x,y)=>y-x);
+  return {teams:ds, sortKey:sorted, best:sorted[0]};
+}
+
+function cmpPlayers(A,B){
+  for(let i=0;i<3;i++){ if(B.sortKey[i]!==A.sortKey[i]) return B.sortKey[i]-A.sortKey[i]; }
+  return 0;
+}
+
+function renderLeaderboard(){
+  const lb=$("#leaderboard"); lb.innerHTML="";
+  const rows=PARTICIPANTS.map(p=>({p,...scorePlayer(p)})).sort(cmpPlayers);
+
+  // competition ranking — players with identical records share a rank (1,1,3,...)
+  const ranks=rows.map((r,i)=> (i>0 && cmpPlayers(rows[i-1],r)===0) ? null : i+1);
+  for(let i=0;i<ranks.length;i++) if(ranks[i]===null) ranks[i]=ranks[i-1];
+  const tieCount={}; ranks.forEach(rk=>tieCount[rk]=(tieCount[rk]||0)+1);
+  const started = rows.some(r=>r.best>1); // someone has actually got past the group stage
+
+  // context banner so nobody thinks the prizes are pre-decided
+  const banner=$("#lb-banner");
+  if(!started){
+    banner.className="lb-note";
+    banner.innerHTML="🏁 <b>Nothing's decided yet.</b> Deepest-run scoring can only separate players once the knockouts begin (Round of 32), so through the group stage everyone stays level. Prize spots appear here the moment there's a clear order.";
+  } else if(tieCount[1]>1){
+    banner.className="lb-note";
+    banner.innerHTML="⚖️ <b>It's tied at the top.</b> A prize is shown only when a player holds that position outright — tied players are flagged until a deeper run settles it.";
+  } else { banner.className=""; banner.innerHTML=""; }
+
+  const prizes={1:"€120",2:"€60",3:"€30"}, cls={1:"gold",2:"silver",3:"bronze"};
+  rows.forEach((row,i)=>{
+    const rk=ranks[i], tied=tieCount[rk]>1, inPrize=rk<=3;
+    const showPrize = started && inPrize && !tied;     // only award an outright, settled position
+    const d=document.createElement("div");
+    d.className="lrow"+(showPrize?` p${rk}`:"");
+    const chips=row.teams.slice().sort((a,b)=>b.d-a.d).map(t=>{
+      const st=teamState(t.team);
+      const out=!st.alive&&st.r!=="champion";
+      return `<span class="chip ${out?'out':''}"><span class="fl">${flag(t.team)}</span>${t.team}<span class="st">${STAGE_SHORT[st.r]}</span></span>`;
+    }).join("");
+    const bestLbl=`<div class="dpt">best: ${STAGE_SHORT[STAGES[row.best-1]]}</div>`;
+    let prizeHtml;
+    if(showPrize)                 prizeHtml=`<div class="amt ${cls[rk]}">${prizes[rk]}</div>${bestLbl}`;
+    else if(started&&inPrize&&tied) prizeHtml=`<div class="dpt" style="color:var(--gold);font-weight:800">tied for ${rk}${rk===1?'st':rk===2?'nd':'rd'}</div>${bestLbl}`;
+    else                          prizeHtml=bestLbl;
+    const rankLabel = (started && !tied) ? rk : (tied ? `T${rk}` : "–");
+    d.innerHTML=`<div class="rank">${rankLabel}</div>
+      <div class="who"><div class="nm">${row.p}${row.p===ME?'<span class="me" style="font-size:10px;background:var(--accent);color:#fff;padding:2px 7px;border-radius:6px">YOU</span>':''}</div>
+      <div class="teams">${chips}</div></div>
+      <div class="prize">${prizeHtml}</div>`;
+    lb.appendChild(d);
+  });
+}
+
+function bonusWinnerCard(opts){
+  // opts: {icon,title,desc, team, valueLabel, meta}
+  const owner = opts.team ? ownerOf(opts.team) : null;
+  let body;
+  if(!opts.team){
+    body = `<div class="pending">${opts.pending||"Not yet — waiting on the tournament."}</div>`;
+  }else{
+    body = `<div class="lead"><span class="fl">${flag(opts.team)}</span>
+      <div class="info"><div class="tn">${opts.team}</div><div class="meta">${opts.meta||""}</div></div>
+      <div class="val">${opts.valueLabel||""}</div></div>
+      <div class="owner">${owner?`Prize goes to <b>${owner}</b>`:"Undrawn team — no owner"}</div>`;
+  }
+  return `<div class="bcard"><div class="bic">${opts.icon}</div><div class="bt">${opts.title}</div><div class="bd">${opts.desc}</div>${body}</div>`;
+}
+
+function renderBonus(){
+  const el=$("#bonus");
+  const names = ALL_TEAMS.map(x=>x.n); // all 48, incl. undrawn (they can still top a bonus → "no owner")
+
+  // Worst defense — most goals conceded
+  let wd=null,wdv=-1;
+  names.forEach(n=>{const ga=teamState(n).ga; if(ga>wdv){wdv=ga;wd=n;}});
+  const wdCard = wdv>0 ? bonusWinnerCard({icon:"🛡️",title:"Worst defense",desc:"Most goals conceded",team:wd,valueLabel:wdv+" GA",meta:"Goals conceded"})
+                       : bonusWinnerCard({icon:"🛡️",title:"Worst defense",desc:"Most goals conceded",pending:"No goals conceded yet."});
+
+  // Most bookings — yellow 1, red 3
+  let mb=null,mbv=-1,mbDetail="";
+  names.forEach(n=>{const s=teamState(n);const pts=s.yc*1+s.rc*3; if(pts>mbv){mbv=pts;mb=n;mbDetail=`${s.yc}🟨 ${s.rc}🟥`;}});
+  const mbCard = mbv>0 ? bonusWinnerCard({icon:"🟨",title:"Most bookings",desc:"Yellow = 1 pt, red = 3 pts",team:mb,valueLabel:mbv+" pts",meta:mbDetail})
+                       : bonusWinnerCard({icon:"🟨",title:"Most bookings",desc:"Yellow = 1 pt, red = 3 pts",pending:"No cards yet."});
+
+  // Quickest red / goal / first VAR — manual events
+  const qr=TOURNAMENT.bonuses.quickestRed;
+  const qrCard = bonusWinnerCard({icon:"🟥",title:"Quickest red card",desc:"Earliest red card of the tournament",
+     team:qr&&qr.team, valueLabel:qr?qr.minute+"'":"", meta:qr?`${qr.player||""} · ${qr.match||""}`:"", pending:"No red card yet — locked once it happens."});
+
+  const qg=TOURNAMENT.bonuses.quickestGoal;
+  const qgCard = bonusWinnerCard({icon:"⚡",title:"Quickest goal",desc:"Earliest goal of the tournament",
+     team:qg&&qg.team, valueLabel:qg?qg.minute+"'":"", meta:qg?`${qg.player||""} · ${qg.match||""}`:"", pending:"No goal logged yet."});
+
+  const fv=TOURNAMENT.bonuses.firstVar;
+  const fvCard = bonusWinnerCard({icon:"📺",title:"First VAR-disallowed goal",desc:"First goal chalked off by VAR",
+     team:fv&&fv.team, valueLabel:fv?fv.minute+"'":"", meta:fv?`${fv.player||""} · ${fv.match||""}`:"", pending:"Not yet — locked to the first one."});
+
+  el.innerHTML = wdCard+mbCard+qrCard+qgCard+fvCard;
+}
+
+function renderTeamTable(){
+  const t=$("#teamtable");
+  let rows=`<tr><th>Team</th><th>Tier</th><th>Owner</th><th class="c">Stage</th><th class="c">GF</th><th class="c">GA</th><th class="c">Cards</th><th class="c">Status</th></tr>`;
+  const all=ALL_TEAMS.slice();
+  // sort by depth desc then name
+  all.sort((a,b)=> depth(b.n)-depth(a.n) || a.n.localeCompare(b.n));
+  for(const {n,tier} of all){
+    const s=teamState(n); const o=ownerOf(n);
+    const status = s.r==="champion"?'<span class="alive">🏆 Champions</span>':(s.alive?'<span class="alive">● In</span>':'<span class="dead">● Out</span>');
+    rows+=`<tr><td>${flag(n)} ${n}</td><td><span class="pill ${tier}">${TIER_NAME[tier]}</span></td><td>${o||'<span style="color:var(--dim)">—</span>'}</td>
+      <td class="c">${STAGE_SHORT[s.r]}</td><td class="c">${s.gf}</td><td class="c">${s.ga}</td><td class="c">${s.yc}🟨 ${s.rc}🟥</td><td class="c">${status}</td></tr>`;
+  }
+  t.innerHTML=rows;
+}
+
+function refreshTracker(){
+  if(!liveDraw){ $("#trk-nodraw").style.display="block"; $("#trk-live").style.display="none"; return; }
+  $("#trk-nodraw").style.display="none"; $("#trk-live").style.display="block";
+  renderLeaderboard(); renderBonus(); renderTeamTable();
+  $("#trk-updated").textContent="Last updated: "+TOURNAMENT.lastUpdated;
+}
+
+/* =================================================================
+   CONFETTI
+   ================================================================= */
+function confettiBurst(){
+  const colors=["#ff2d9b","#18e0ff","#b6ff3a","#ffd23f","#ffffff"];
+  for(let i=0;i<90;i++){
+    const c=document.createElement("div"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[i%colors.length];
+    c.style.transform=`rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c);
+    const dur=2200+Math.random()*1800, delay=Math.random()*400;
+    c.animate([{transform:`translateY(-20px) rotate(0)`,opacity:1},{transform:`translateY(${window.innerHeight+60}px) rotate(${720+Math.random()*360}deg)`,opacity:.9}],
+      {duration:dur,delay:delay,easing:"cubic-bezier(.3,.6,.5,1)"}).onfinish=()=>c.remove();
+  }
+}
+
+/* =================================================================
+   STADIUM GUIDE
+   ================================================================= */
+function renderStadiums(){
+  const el=$("#stadguide"); if(!el) return; el.innerHTML="";
+  const cflag={USA:"🇺🇸",Mexico:"🇲🇽",Canada:"🇨🇦"};
+  for(const s of STADIUMS){
+    const pic = s.photo
+      ? `<div class="pic"><img class="pic-img" src="${s.photo}" alt="${s.name}" referrerpolicy="no-referrer" onerror="var p=this.closest('.pic');p.classList.add('noimg');p.innerHTML='🏟️'"></div>`
+      : `<div class="pic noimg">🏟️</div>`;
+    const d=document.createElement("div"); d.className="stad";
+    d.innerHTML = pic + `
+      <div class="si">
+        <div class="sn">${cflag[s.country]} ${s.name}</div>
+        <div class="sloc">${s.alt&&s.alt!==s.name?s.alt+" · ":""}${s.city}</div>
+        <div class="smeta"><span>👥 <b>${s.cap.toLocaleString()}</b></span><span>⚽ <b>${s.games}</b> matches</span></div>
+        <div class="sgames">${s.summary}</div>
+        ${s.hi?`<div class="shi">★ ${s.hi}</div>`:""}
+      </div>`;
+    el.appendChild(d);
+  }
+}
+
+/* =================================================================
+   WELCOME INTRO
+   ================================================================= */
+const SEEN_KEY="wc_welcome_seen_v1";
+let ytPlayer=null, ytTimer=null;
+function playMp4(url){
+  $("#ytbg").innerHTML=`<video autoplay muted loop playsinline preload="auto"><source src="${url}" type="video/mp4"></video>`;
+}
+function loadYT(id){
+  $("#ytbg").innerHTML=`<div id="ytplayer"></div>`;
+  const make=()=>{
+    try{
+      ytPlayer=new YT.Player('ytplayer',{
+        videoId:id,
+        playerVars:{autoplay:1,mute:1,controls:0,loop:1,playlist:id,playsinline:1,modestbranding:1,rel:0,disablekb:1,fs:0},
+        events:{
+          onReady:e=>{ try{e.target.mute();e.target.playVideo();}catch(_){}
+            ytTimer=setTimeout(()=>{   // if it hasn't started, drop to the reliable mp4
+              let st=-1; try{st=ytPlayer.getPlayerState();}catch(_){}
+              if(st!==1 && WELCOME.fallbackVideoUrl) playMp4(WELCOME.fallbackVideoUrl);
+            },3200); },
+          onStateChange:e=>{ if(e.data===YT.PlayerState.ENDED){try{e.target.seekTo(0);e.target.playVideo();}catch(_){}}
+            if(e.data===1 && ytTimer){clearTimeout(ytTimer);ytTimer=null;} },
+          onError:()=>{ if(WELCOME.fallbackVideoUrl) playMp4(WELCOME.fallbackVideoUrl); }
+        }
+      });
+    }catch(_){ if(WELCOME.fallbackVideoUrl) playMp4(WELCOME.fallbackVideoUrl); }
+  };
+  if(window.YT&&window.YT.Player){ make(); }
+  else{
+    if(!document.getElementById('yt-api')){const s=document.createElement('script');s.id='yt-api';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);}
+    window.onYouTubeIframeAPIReady=make;
+    // safety net: if the API never loads, use the mp4
+    setTimeout(()=>{ if(!ytPlayer && !document.querySelector('#ytbg video') && WELCOME.fallbackVideoUrl) playMp4(WELCOME.fallbackVideoUrl); },5000);
+  }
+}
+/* Access gate + countdown to the draw */
+const DRAW_TIME = Date.parse(WELCOME.drawTime);
+let cdTimer=null;
+// Owner peek: open ?preview=cheeers26 once to bypass the gate on this device; ?preview=off re-locks it.
+function hasPreviewBypass(){
+  let q=null; try{ q=new URLSearchParams(location.search).get("preview"); }catch(e){}
+  try{
+    if(q==="cheeers26") localStorage.setItem("wc_preview","1");
+    if(q==="off") localStorage.removeItem("wc_preview");
+    return localStorage.getItem("wc_preview")==="1";
+  }catch(e){ return q==="cheeers26"; }
+}
+function isLocked(){ return WELCOME.drawTime && Number.isFinite(DRAW_TIME) && Date.now() < DRAW_TIME && !hasPreviewBypass(); }
+function cdBox(n,l){ return `<div class="cdbox"><span class="cdn">${String(n).padStart(2,'0')}</span><span class="cdl">${l}</span></div>`; }
+function tickCountdown(){
+  const el=$("#wc-countdown"); if(!el) return;
+  const diff = DRAW_TIME - Date.now();
+  if(diff<=0){ unlockSite(); return; }
+  const s=Math.floor(diff/1000), d=Math.floor(s/86400), h=Math.floor((s%86400)/3600), m=Math.floor((s%3600)/60), sec=s%60;
+  el.innerHTML = cdBox(d,"days")+cdBox(h,"hrs")+cdBox(m,"min")+cdBox(sec,"sec");
+}
+function showWelcome(){
+  const locked = isLocked();
+  $("#wc-msg").textContent = locked ? WELCOME.teaserText : WELCOME.text;
+  if(locked){
+    document.body.classList.add("locked");
+    const wrap=document.querySelector(".wrap"); if(wrap) wrap.style.display="none";   // restrict to the landing page
+    $("#wc-cd-label").textContent = "⏳ Draw goes live · "+WELCOME.drawLabel;
+    $("#wc-countdown-wrap").style.display="block";
+    $("#wc-enter").style.display="none";
+    $("#wc-again-wrap").style.display="none";
+    tickCountdown();
+    if(cdTimer) clearInterval(cdTimer);
+    cdTimer=setInterval(tickCountdown,1000);
+  }else{
+    $("#wc-countdown-wrap").style.display="none";
+    $("#wc-enter").style.display="";
+    $("#wc-again-wrap").style.display="";
+  }
+  $("#welcome").classList.add("show");
+  if(WELCOME.videoUrl) playMp4(WELCOME.videoUrl);
+  else if(WELCOME.videoId) loadYT(WELCOME.videoId);
+  else $("#ytbg").innerHTML="";
+}
+function unlockSite(){               // fired when the countdown reaches zero
+  if(cdTimer){clearInterval(cdTimer);cdTimer=null;}
+  document.body.classList.remove("locked");
+  const wrap=document.querySelector(".wrap"); if(wrap) wrap.style.display="";
+  $("#wc-msg").textContent = WELCOME.text;
+  $("#wc-countdown-wrap").innerHTML = '<div class="wc-cd-label" style="color:var(--lime);text-shadow:0 0 14px rgba(182,255,58,.5)">🎉 The draw is live — you’re in!</div>';
+  $("#wc-countdown-wrap").style.display="block";
+  $("#wc-enter").style.display="";
+  $("#wc-again-wrap").style.display="";
+}
+function closeWelcome(persist){
+  if(isLocked()) return;             // can't leave the landing page until the draw
+  if(ytTimer){clearTimeout(ytTimer);ytTimer=null;}
+  try{ if(ytPlayer&&ytPlayer.destroy){ytPlayer.destroy();ytPlayer=null;} }catch(_){}
+  $("#ytbg").innerHTML="";            // unload video/iframe → stops playback
+  $("#welcome").classList.remove("show");
+  if(persist){ try{localStorage.setItem(SEEN_KEY,"1");}catch(e){} }
+}
+$("#wc-enter").onclick=()=>closeWelcome($("#wc-again").checked);
+
+/* Surprise: click a countdown box → full-screen image for 3 seconds */
+let prankTimer=null;
+function showPrank(){
+  const p=$("#prank"); if(!p) return;
+  p.classList.add("show");
+  if(prankTimer) clearTimeout(prankTimer);
+  prankTimer=setTimeout(()=>p.classList.remove("show"),3000);
+}
+(function(){
+  const cd=$("#wc-countdown");
+  if(cd) cd.addEventListener("click", e=>{ if(e.target.closest(".cdbox")) showPrank(); });
+  const p=$("#prank");
+  if(p) p.addEventListener("click", ()=>{ p.classList.remove("show"); if(prankTimer)clearTimeout(prankTimer); });
+})();
+
+/* =================================================================
+   TABS + INIT
+   ================================================================= */
+document.querySelectorAll("#tabs button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById(b.dataset.tab).classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+});
+
+// Render the locked, hard-coded squads + stadium guide + live tracker
+renderResults(DRAW);
+renderStadiums();
+refreshTracker();
+
+// Replay link + first-visit trigger
+const _ri=document.getElementById("replayIntro");
+if(_ri) _ri.onclick=()=>showWelcome();
+(function(){
+  let seen=false; try{seen=!!localStorage.getItem(SEEN_KEY);}catch(e){}
+  // Before the draw: always show the locked teaser (ignore "seen"). After: show once.
+  if(WELCOME.enabled && (isLocked() || !seen)) showWelcome();
+})();
+</script>
+</body>
+</html>
